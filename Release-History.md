@@ -1,5 +1,20 @@
 # Release History
 
+## [v0.4.1](https://github.com/menottim/splintarr/releases/tag/v0.4.1) — Bug Fixes + UX Polish (2026-03-01)
+
+Fixes from hand-testing on Windows deployment.
+
+- **Scheduler fix** — MemoryJobStore replaces SQLAlchemyJobStore (closure serialization failure)
+- **Database locking fix** — PRAGMA busy_timeout=5000 prevents cascade during library sync
+- **Library sync overlay** — persistent loading animation with polling, auto-refreshes on completion
+- **Preset default** — Weekly Cutoff Unmet instead of Custom
+- **Adaptive cooldown help text** — explains the adaptive mode behavior
+- **Auto-save before test** — Discord and Prowlarr test buttons save config first
+- **Search terminology** — "eligible" / "searched" / "grabbed" instead of confusing "found"
+- **Indexer health widget** — clearer columns (Query Limit, Queries Used), truncation to 5
+
+**744 tests passing (13 pre-existing failures resolved by scheduler fix).**
+
 ## [v0.4.0](https://github.com/menottim/splintarr/releases/tag/v0.4.0) — External Integrations (2026-03-01)
 
 Prowlarr integration and season pack intelligence — completing the search intelligence stack.

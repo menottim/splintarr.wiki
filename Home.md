@@ -1,6 +1,6 @@
 # Splintarr Wiki
 
-**Current Version:** [v0.4.0](https://github.com/menottim/splintarr/releases/tag/v0.4.0)
+**Current Version:** [v0.4.1](https://github.com/menottim/splintarr/releases/tag/v0.4.1)
 
 Splintarr is an intelligent search scheduler for Sonarr and Radarr. It fills the gap between RSS-based new release monitoring (what Sonarr/Radarr do well) and backlog management (what they don't do at all).
 
