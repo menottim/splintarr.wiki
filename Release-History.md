@@ -1,5 +1,16 @@
 # Release History
 
+## [v0.5.0](https://github.com/menottim/splintarr/releases/tag/v0.5.0) — UX Overhaul (2026-03-01)
+
+Expanded setup wizard, guided onboarding, search history filters.
+
+- **Setup wizard** — 6 steps: Welcome, Admin, Instance, Notifications (optional), Prowlarr (optional), Complete with configuration summary
+- **Guided onboarding** — workflow tracker on empty-state pages, contextual Quick Actions on dashboard
+- **Search history filters** — inline filter bar (instance, strategy, status), fixed status rendering
+- **Login hint** — password reset CLI command
+
+**760 tests passing. 16 new onboarding tests.**
+
 ## [v0.4.1](https://github.com/menottim/splintarr/releases/tag/v0.4.1) — Bug Fixes + UX Polish (2026-03-01)
 
 Fixes from hand-testing on Windows deployment.
