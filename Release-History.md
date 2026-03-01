@@ -1,5 +1,17 @@
 # Release History
 
+## [v0.3.1](https://github.com/menottim/splintarr/releases/tag/v0.3.1) — Code Quality (2026-03-01)
+
+Comprehensive codebase simplification across all layers.
+
+- **Services** (PR #82) — extracted shared filter helper, fixed SQLAlchemy boolean comparisons, simplified returns
+- **API** (PR #83) — extracted `_user_to_response`, `_history_to_response`, `_validate_instance_access` helpers (-91 lines)
+- **Core** (PR #84) — deduplicated JWT blacklisting/decode/verify helpers, removed dead code and empty placeholders
+- **Models + Schemas** (PR #85) — shared validators for password, instance, search name; fixed missing common_passwords check in PasswordChange
+- **Config** (PR #86) — consolidated secret getters/validators, extracted file handler helper (-107 lines)
+
+**Net: -387 lines removed. Zero test regressions.**
+
 ## [v0.3.0](https://github.com/menottim/splintarr/releases/tag/v0.3.0) — Search Intelligence (2026-03-01)
 
 The core differentiator: making searches smarter, not just scheduled.
