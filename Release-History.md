@@ -1,5 +1,10 @@
 # Release History
 
+## [v0.5.1](https://github.com/menottim/splintarr/releases/tag/v0.5.1) — UX Bugfixes (2026-03-01)
+
+- Fixed setup wizard progress bars on Welcome/Admin/Instance pages (4 steps -> 6 steps)
+- Fixed footer version display in Docker ("vdev" -> reads from pyproject.toml)
+
 ## [v0.5.0](https://github.com/menottim/splintarr/releases/tag/v0.5.0) — UX Overhaul (2026-03-01)
 
 Expanded setup wizard, guided onboarding, search history filters.
