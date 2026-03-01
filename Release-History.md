@@ -1,5 +1,14 @@
 # Release History
 
+## [v0.4.0](https://github.com/menottim/splintarr/releases/tag/v0.4.0) — External Integrations (2026-03-01)
+
+Prowlarr integration and season pack intelligence — completing the search intelligence stack.
+
+- **Prowlarr Integration** (PR #89) — ProwlarrConfig model, ProwlarrClient, IndexerRateLimitService (tag-based app matching, per-indexer budgets, circuit-breaker exclusion), dashboard indexer health widget
+- **Season Pack Intelligence** (PR #89) — Per-queue toggle + threshold, groups missing episodes by season, issues SeasonSearch when threshold met (Sonarr only)
+
+**69 new tests. 731 total tests passing.**
+
 ## [v0.3.1](https://github.com/menottim/splintarr/releases/tag/v0.3.1) — Code Quality (2026-03-01)
 
 Comprehensive codebase simplification across all layers.
