@@ -1,5 +1,30 @@
 # Release History
 
+## [v1.0.1-alpha](https://github.com/menottim/splintarr/releases/tag/v1.0.1-alpha) — Dashboard Polish (2026-03-02)
+
+Bug fixes and dashboard improvements building on v1.0.0-alpha.
+
+### Dashboard
+- **System Status redesign** (PR #108) — reorganized into three labeled sections: Instances, Integrations (Discord, Prowlarr), Internal Services (Database, Scheduler)
+- **Cutoff unmet count** in library stats card
+- **Recent search activity** limited to 5 items
+- **All-time stats per strategy** on queue detail page
+- **Hover tooltips** on non-obvious table headers
+
+### Bug Fixes
+- Indexer health table tooltips no longer clipped by overflow wrapper
+- Tooltip text styling fixed across pseudo-elements
+- Docker footer version displays actual version instead of "vdev"
+- Library sync progress no longer stuck on "Preparing sync"
+- Poster images persist across container rebuilds
+
+### Infrastructure
+- Rate limiting added to system-status API endpoint (30/min)
+- Poster-missing log level bumped to INFO
+- Documentation screenshots regenerated
+
+---
+
 ## [v1.0.0-alpha](https://github.com/menottim/splintarr/releases/tag/v1.0.0-alpha) — Alpha Release (2026-03-02)
 
 First alpha release — ready for testing. **Sonarr only** (Radarr planned). Tested on Docker Desktop for Windows.
