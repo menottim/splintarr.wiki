@@ -1,8 +1,8 @@
 # Splintarr Wiki
 
-**Current Version:** [v0.5.1](https://github.com/menottim/splintarr/releases/tag/v0.5.1)
+**Current Version:** [v1.0.0-alpha](https://github.com/menottim/splintarr/releases/tag/v1.0.0-alpha)
 
-Splintarr is an intelligent search scheduler for Sonarr and Radarr. It fills the gap between RSS-based new release monitoring (what Sonarr/Radarr do well) and backlog management (what they don't do at all).
+Splintarr is an intelligent search scheduler for Sonarr. It fills the gap between RSS-based new release monitoring (what Sonarr does well) and backlog management (what it doesn't do at all). Radarr support is planned for a future release.
 
 ## Quick Links
 
@@ -36,6 +36,6 @@ Splintarr provides:
 
 ## Status
 
-> **Active Development — Not Ready for Production Use**
+> **Alpha Release — Ready for Testing**
 >
-> This project is under active development. It is AI-generated code (Claude Code) and should be treated as an educational exercise, not production software.
+> This is the first alpha release, ready for testing by homelab enthusiasts. Hand-tested on Docker Desktop for Windows. Sonarr only (Radarr planned). This is AI-generated code (Claude Code) — treat as an educational exercise, not production software.

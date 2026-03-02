@@ -1,5 +1,49 @@
 # Release History
 
+## [v1.0.0-alpha](https://github.com/menottim/splintarr/releases/tag/v1.0.0-alpha) — Alpha Release (2026-03-02)
+
+First alpha release — ready for testing. **Sonarr only** (Radarr planned). Tested on Docker Desktop for Windows.
+
+### Bug Fixes
+- Fixed database locking during library sync (removed per-connection auto_vacuum PRAGMA)
+- Fixed raw JSON 401 errors in browser (redirects to login)
+- Fixed library detail page crash (missing Jinja endblock + unregistered filters)
+- Fixed sync overlay showing no progress (stages, item counts, elapsed time)
+- Fixed search queue repeatedly searching same episodes (per-episode tracking)
+- Fixed season pack search blocking individual episode fallback
+- Fixed onboarding "Sync now" link not triggering sync
+
+### New Features
+- Edit active search queues
+- "Run Now" with cooldown override option
+- Cutoff Unmet library filter page
+- Quality profile names from Sonarr
+- Click-to-copy URL suggestions for Prowlarr
+- Linux/macOS setup script (`setup.sh`)
+- Search results update to "grabbed"/"no grab" after feedback
+
+### UX Polish
+- Compact setup wizard progress indicator
+- Updated welcome/complete page content for alpha
+- Disabled Radarr in UI with future release notes
+- Dashboard reorder (Recent Activity first)
+- Getting Started shown on Dashboard
+- Tooltips for searched/eligible counts
+- Clickable search history entries
+- UTC timezone on all datetimes
+- Friendly error messages for Prowlarr/Discord URLs
+
+### Security
+- Pre-alpha audit: 0 Critical, 2 High (1 fixed, 1 documented)
+- Sync status response limited for unauthenticated users
+
+### Infrastructure
+- Logging overhaul: truncation, dedup, reduced rotation
+- Code simplification: shared Jinja filters, extracted components
+- generate-secrets.sh parity with Windows version
+
+---
+
 ## [v0.5.1](https://github.com/menottim/splintarr/releases/tag/v0.5.1) — UX Bugfixes (2026-03-01)
 
 - Fixed setup wizard progress bars on Welcome/Admin/Instance pages (4 steps -> 6 steps)
