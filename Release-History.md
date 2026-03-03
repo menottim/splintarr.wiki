@@ -1,5 +1,24 @@
 # Release History
 
+## [v1.0.2-alpha](https://github.com/menottim/splintarr/releases/tag/v1.0.2-alpha) — Code Quality & Security (2026-03-02)
+
+Code simplification, security hardening, and UI polish.
+
+### Code Simplification (PR #109)
+- Consolidated two grab-rate DB queries into a single query
+- Simplified `get_scheduler_status()` with early return pattern
+- Deduplicated integration template rows with Jinja2 loop
+
+### Security Hardening (PR #110)
+- Removed dead `?next=` redirect parameter (server + client) — latent open redirect risk
+- Replaced `innerHTML` with DOM construction in setup password meter
+
+### UI Fixes
+- Dashboard stat card detail text bottom-aligned across all cards
+- Grab rate moved inline with search stats
+
+---
+
 ## [v1.0.1-alpha](https://github.com/menottim/splintarr/releases/tag/v1.0.1-alpha) — Dashboard Polish (2026-03-02)
 
 Bug fixes and dashboard improvements building on v1.0.0-alpha.
