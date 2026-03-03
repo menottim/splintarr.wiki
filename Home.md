@@ -1,6 +1,6 @@
 # Splintarr Wiki
 
-**Current Version:** [v1.0.2-alpha](https://github.com/menottim/splintarr/releases/tag/v1.0.2-alpha)
+**Current Version:** [v1.1.0-alpha](https://github.com/menottim/splintarr/releases/tag/v1.1.0-alpha)
 
 Splintarr is an intelligent search scheduler for Sonarr. It fills the gap between RSS-based new release monitoring (what Sonarr does well) and backlog management (what it doesn't do at all). Radarr support is planned for a future release.
 
@@ -23,6 +23,8 @@ Splintarr provides:
 - **Adaptive prioritization** — recently aired content searched first, old unfindable content deprioritized
 - **Tiered cooldowns** — fresh content searched every 6 hours, old content every 7 days
 - **Grab detection** — learn whether searches actually result in downloads
+- **Real-time WebSocket updates** — single WS connection replaces all polling, with auto-reconnect and polling fallback
+- **Demo mode** — synthetic data on new installs so the dashboard looks alive before setup is complete
 - **Health monitoring** — auto-pause queues when instances go down, auto-resume on recovery
 - **Discord notifications** — alerts on content grabs, queue failures, instance health changes
 

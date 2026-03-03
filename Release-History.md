@@ -1,5 +1,28 @@
 # Release History
 
+## [v1.1.0-alpha](https://github.com/menottim/splintarr/releases/tag/v1.1.0-alpha) — Real-Time & Demo Mode (2026-03-03)
+
+First release in the **v1.1.0 Visibility** series. Real-time WebSocket updates and synthetic demo data for new installs.
+
+### WebSocket Real-Time Activity Feed (PR #111)
+- Single WebSocket connection at `/ws/live` replaces all dashboard polling
+- In-process event bus broadcasts: search progress, item results, stats, system status, indexer health, library sync
+- JWT cookie auth on WebSocket upgrade, auto-reconnect with exponential backoff (1s/2s/4s, then 60s reset)
+- Graceful fallback to polling after 3 failed reconnect attempts
+- Auto-connects on all `/dashboard/*` pages, cleanup on page unload
+
+### Synthetic Demo Mode (PR #112)
+- Dashboard shows synthetic data (stats, activity, system status, indexer health, library stats) before users connect real instances
+- Background simulation loop emits 13 WS events per ~2-minute cycle through the real event bus
+- Auto-disables instantly when user creates both an instance and a search queue
+- Gold "Demo Mode" banner on all authenticated pages with dismiss button
+
+### Additional
+- Rate limiting added to `api_dashboard_stats` and `api_dashboard_activity` (30/min)
+- DEBUG logging added to all dashboard API handlers
+
+---
+
 ## [v1.0.2-alpha](https://github.com/menottim/splintarr/releases/tag/v1.0.2-alpha) — Code Quality & Security (2026-03-02)
 
 Code simplification, security hardening, and UI polish.

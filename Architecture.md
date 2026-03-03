@@ -5,28 +5,28 @@
 ```
 ┌─────────────────────────────────────────────────────┐
 │                    User Browser                      │
-└────────────────────────┬────────────────────────────┘
-                         │ HTTP (port 7337)
-┌────────────────────────┴────────────────────────────┐
+└──────────┬─────────────────────────┬────────────────┘
+           │ HTTP (port 7337)        │ WebSocket /ws/live
+┌──────────┴─────────────────────────┴────────────────┐
 │                  FastAPI Application                  │
 │                                                      │
-│  ┌──────────────┐  ┌──────────────┐  ┌───────────┐ │
-│  │  Web UI       │  │  REST API    │  │ Scheduler │ │
-│  │  (Jinja2)     │  │  (JSON)      │  │(APSched)  │ │
-│  └──────┬───────┘  └──────┬───────┘  └─────┬─────┘ │
-│         └──────────┬──────┘                │        │
-│              ┌─────┴─────┐          ┌──────┴──────┐ │
-│              │  Services  │          │  Background │ │
-│              │            │          │    Jobs     │ │
-│              └─────┬─────┘          └──────┬──────┘ │
-│              ┌─────┴─────┐                 │        │
-│              │   Models   ├─────────────────┘        │
-│              └─────┬─────┘                           │
-└────────────────────┼─────────────────────────────────┘
-                     │
-        ┌────────────┴────────────┐
-        │  SQLCipher (AES-256)    │
-        └─────────────────────────┘
+│  ┌──────────┐ ┌──────────┐ ┌─────────┐ ┌─────────┐ │
+│  │ Web UI   │ │ REST API │ │Scheduler│ │   WS    │ │
+│  │ (Jinja2) │ │ (JSON)   │ │(APSched)│ │ Manager │ │
+│  └────┬─────┘ └────┬─────┘ └────┬────┘ └────┬────┘ │
+│       └──────┬─────┘            │            │      │
+│        ┌─────┴─────┐     ┌─────┴─────┐ ┌────┴────┐ │
+│        │  Services  │     │ Background│ │ Event   │ │
+│        │            │     │   Jobs    │ │  Bus    │ │
+│        └─────┬─────┘     └─────┬─────┘ └────┬────┘ │
+│        ┌─────┴─────┐          │              │      │
+│        │   Models   ├──────────┘──────────────┘      │
+│        └─────┬─────┘                                 │
+└──────────────┼───────────────────────────────────────┘
+               │
+  ┌────────────┴────────────┐
+  │  SQLCipher (AES-256)    │
+  └─────────────────────────┘
 ```
 
 ## Layer Structure
@@ -45,9 +45,10 @@ src/splintarr/
 │   ├── library_sync.py → Library data sync
 │   ├── sonarr.py      → Sonarr API client
 │   ├── radarr.py      → Radarr API client
+│   ├── demo.py        → Synthetic demo data + simulation loop
 │   └── scheduler.py   → APScheduler management
 ├── models/        → SQLAlchemy ORM models
-├── core/          → Cross-cutting: auth, security, SSRF protection
+├── core/          → Cross-cutting: auth, security, events, WebSocket
 ├── templates/     → Jinja2 HTML templates
 └── static/        → CSS, JS, images
 ```
@@ -76,6 +77,18 @@ src/splintarr/
 6. **Input** — Pydantic validation, SSRF protection with DNS rebinding prevention
 7. **Output** — Jinja2 auto-escaping, textContent-only JS DOM manipulation
 
+## Real-Time Communication
+
+```
+Services (emit) → EventBus (pub/sub) → WebSocketManager (broadcast) → Browser
+```
+
+- **EventBus** (`core/events.py`) — in-process pub/sub singleton. Both sync and async handlers.
+- **WebSocketManager** (`core/websocket.py`) — maintains active connections, broadcasts `{type, data, timestamp}` JSON.
+- **WebSocket endpoint** (`api/ws.py`) — `/ws/live`, cookie-based JWT auth on upgrade. Dead connections auto-removed.
+- **Event types:** `search.started`, `search.item_result`, `search.completed`, `search.failed`, `stats.updated`, `activity.updated`, `status.updated`, `indexer_health.updated`, `sync.progress`, `sync.completed`
+- **Fallback:** Browser auto-reconnects (1s/2s/4s backoff). After 3 failures, falls back to polling.
+
 ## Background Jobs
 
 | Job | Trigger | Interval | Purpose |
@@ -84,3 +97,4 @@ src/splintarr/
 | Library sync | Interval | 6 hours (configurable) | Sync *arr library data |
 | Health check | Interval | 5 minutes (configurable) | Monitor instance connectivity |
 | Feedback check | One-shot | 15 min after search | Poll command statuses for grabs |
+| Demo simulation | asyncio task | ~2 min cycle | Emit synthetic WS events (auto-stops when user has instance + queue) |
