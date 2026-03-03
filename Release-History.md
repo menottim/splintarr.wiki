@@ -1,25 +1,35 @@
 # Release History
 
-## [v1.1.0-alpha](https://github.com/menottim/splintarr/releases/tag/v1.1.0-alpha) — Real-Time & Demo Mode (2026-03-03)
+## [v1.1.0](https://github.com/menottim/splintarr/releases/tag/v1.1.0) — Visibility (2026-03-03)
 
-First release in the **v1.1.0 Visibility** series. Real-time WebSocket updates and synthetic demo data for new installs.
+**Theme:** See what's happening, what will happen, and what has happened. Six features, code quality, and security hardening.
 
 ### WebSocket Real-Time Activity Feed (PR #111)
 - Single WebSocket connection at `/ws/live` replaces all dashboard polling
-- In-process event bus broadcasts: search progress, item results, stats, system status, indexer health, library sync
-- JWT cookie auth on WebSocket upgrade, auto-reconnect with exponential backoff (1s/2s/4s, then 60s reset)
-- Graceful fallback to polling after 3 failed reconnect attempts
-- Auto-connects on all `/dashboard/*` pages, cleanup on page unload
+- In-process event bus, JWT cookie auth, auto-reconnect with exponential backoff, polling fallback
 
 ### Synthetic Demo Mode (PR #112)
-- Dashboard shows synthetic data (stats, activity, system status, indexer health, library stats) before users connect real instances
-- Background simulation loop emits 13 WS events per ~2-minute cycle through the real event bus
-- Auto-disables instantly when user creates both an instance and a search queue
-- Gold "Demo Mode" banner on all authenticated pages with dismiss button
+- Dashboard shows synthetic data before users connect real instances
+- 13 WS events per ~2-minute cycle, auto-disables when user has instance + queue, gold banner
 
-### Additional
-- Rate limiting added to `api_dashboard_stats` and `api_dashboard_activity` (30/min)
-- DEBUG logging added to all dashboard API handlers
+### Search Progress & Live Queue View (PR #113)
+- Live progress panel on queue detail page with progress bar and streaming results
+- Gold "currently running" banner on dashboard with queue name and item count
+
+### Search Dry Run / Preview Mode (PR #114)
+- "Preview Next Run" button runs scoring/filtering without executing searches
+- Shows items with scores, reasons, season pack groupings, and summary stats
+
+### Search History Analytics (PR #115)
+- "Last 7 Days" dashboard card with trend arrows and top 3 most-searched series
+
+### Bulk Queue Operations (PR #116)
+- Multi-select checkboxes with bulk pause/resume/run/delete and confirmation dialogs
+
+### Code Quality & Security
+- Code simplification: -34 lines across 6 files
+- Security audit: 0 Critical, 0 High, 3 Medium (all addressed)
+- WebSocket user-active check, error logging, single-admin broadcast documentation
 
 ---
 
