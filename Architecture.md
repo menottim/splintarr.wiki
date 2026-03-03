@@ -61,7 +61,7 @@ src/splintarr/
 | Framework | FastAPI | Async, automatic validation, dependency injection |
 | Database | SQLite + SQLCipher | Zero admin, encrypted at rest, file-based backup |
 | Frontend | Jinja2 SSR + Pico CSS | No build pipeline, minimal JS, works without JS |
-| Scheduler | APScheduler | SQLAlchemy job store, async execution, misfire handling |
+| Scheduler | APScheduler | Memory job store, async execution, misfire handling |
 | HTTP client | httpx | Async, connection pooling, retry with backoff |
 | Auth | JWT (HS256) + httpOnly cookies | Stateless, token rotation, algorithm confusion prevention |
 | Password hashing | Argon2id | Winner of Password Hashing Competition, memory-hard |

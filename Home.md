@@ -24,7 +24,11 @@ Splintarr provides:
 - **Tiered cooldowns** — fresh content searched every 6 hours, old content every 7 days
 - **Grab detection** — learn whether searches actually result in downloads
 - **Real-time WebSocket updates** — single WS connection replaces all polling, with auto-reconnect and polling fallback
-- **Demo mode** — synthetic data on new installs so the dashboard looks alive before setup is complete
+- **Live search progress** — progress bar and streaming results on queue detail, running indicator on dashboard
+- **Dry run / preview** — see what would be searched before running, with scores and reasons
+- **Search analytics** — last 7 days trends with top searched series
+- **Bulk queue operations** — multi-select with bulk pause, resume, run, and delete
+- **Demo mode** — synthetic data on new installs so the dashboard looks alive before setup
 - **Health monitoring** — auto-pause queues when instances go down, auto-resume on recovery
 - **Discord notifications** — alerts on content grabs, queue failures, instance health changes
 
@@ -38,6 +42,6 @@ Splintarr provides:
 
 ## Status
 
-> **Alpha Release — Ready for Testing**
+> **v1.1.0 — Visibility Release**
 >
-> This is the first alpha release, ready for testing by homelab enthusiasts. Hand-tested on Docker Desktop for Windows. Sonarr only (Radarr planned). This is AI-generated code (Claude Code) — treat as an educational exercise, not production software.
+> Ready for use by homelab enthusiasts. Tested on Docker Desktop for Windows. Sonarr only (Radarr planned). This is AI-generated code (Claude Code) — treat accordingly.
