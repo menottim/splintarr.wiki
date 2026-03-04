@@ -24,6 +24,34 @@ Same as Missing, but sorted by air date (Sonarr) or added date (Radarr) descendi
 
 **Best for:** Catching newly aired episodes quickly, before they disappear from indexers.
 
+## Custom
+
+*Added in v1.2.0*
+
+A fully configurable strategy that lets you target specific content with dropdown filters. Unlike the other strategies, Custom can combine Missing and Cutoff Unmet searches in a single queue.
+
+### Available Filters
+
+| Filter | Options | Description |
+|--------|---------|-------------|
+| **Year range** | Start year, end year | Only search content from a specific year range |
+| **Quality profile** | Dropdown (auto-populated) | Target a specific quality profile from your library |
+| **Series status** | Continuing, Ended, Upcoming | Filter by series production status |
+
+### Combined Strategy
+
+Custom is the only strategy that allows combining Missing + Cutoff Unmet. This is an explicit opt-in exception to the strategy isolation principle — useful for targeted "fix everything in this category" queues.
+
+### Quality Profile Auto-Population
+
+Quality profiles in the filter dropdown are populated from your actual library data (distinct profiles found across your library items), not from Sonarr's profile list. This means you only see profiles that are actually in use.
+
+### Preview Integration
+
+Custom filters integrate with the Preview/Dry Run feature (v1.1.0). Click "Preview Next Run" to see exactly which items match your filters before executing.
+
+---
+
 ## Queue Presets
 
 *Added in v0.2.1*

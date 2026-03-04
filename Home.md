@@ -1,6 +1,6 @@
 # Splintarr Wiki
 
-**Current Version:** [v1.1.1](https://github.com/menottim/splintarr/releases/tag/v1.1.1)
+**Current Version:** [v1.2.0](https://github.com/menottim/splintarr/releases/tag/v1.2.0)
 
 Splintarr is an intelligent search scheduler for Sonarr. It fills the gap between RSS-based new release monitoring (what Sonarr does well) and backlog management (what it doesn't do at all). Radarr support is planned for a future release.
 
@@ -20,6 +20,7 @@ Sonarr and Radarr rely on RSS feeds for ongoing content — polling indexers eve
 Splintarr provides:
 
 - **Scheduled, throttled backlog searching** — search N items per run instead of everything at once
+- **Custom strategy filters** — target searches by year range, quality profile, and series status with combined Missing + Cutoff Unmet
 - **Adaptive prioritization** — recently aired content searched first, old unfindable content deprioritized
 - **Tiered cooldowns** — fresh content searched every 6 hours, old content every 7 days
 - **Grab detection** — learn whether searches actually result in downloads
@@ -43,6 +44,6 @@ Splintarr provides:
 
 ## Status
 
-> **v1.1.0 — Visibility Release**
+> **v1.2.0 — Smart Searching**
 >
 > Ready for use by homelab enthusiasts. Tested on Docker Desktop for Windows. Sonarr only (Radarr planned). This is AI-generated code (Claude Code) — treat accordingly.

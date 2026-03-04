@@ -1,5 +1,18 @@
 # Release History
 
+## [v1.2.0](https://github.com/menottim/splintarr/releases/tag/v1.2.0) — Smart Searching (2026-03-04)
+
+**Theme:** Search smarter, not harder. Target specific content with custom filters.
+
+### Custom Strategy Filters (PR #119)
+- New "Custom" strategy with dropdown filters: year range, quality profile, series status
+- Combined Missing + Cutoff Unmet (explicit opt-in exception to strategy isolation)
+- Quality profiles auto-populated from library data
+- Integrates with dry run/preview mode, edit modal pre-populates existing settings
+- 72 new tests (unit + integration)
+
+---
+
 ## [v1.1.1](https://github.com/menottim/splintarr/releases/tag/v1.1.1) — Update Checker (2026-03-04)
 
 ### Automatic Update Checker (PRs #117, #118)
