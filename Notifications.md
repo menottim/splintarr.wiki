@@ -18,10 +18,12 @@ Each event type can be independently enabled or disabled:
 
 | Event | Trigger | Content |
 |-------|---------|---------|
-| **Search Triggered** | Search run completes | Summary embed: items searched, items found, strategy, duration |
+| **Search Completed** | Search run completes (including zero results) | Summary embed: items searched, items found, strategy, duration. Green/orange/red by result. |
 | **Queue Failed** | Queue execution fails | Error details, consecutive failure count |
 | **Instance Health** | Instance goes down or recovers | Status change with error message |
-| **Library Sync** | Library sync completes | Items synced, new items, removed items |
+| **Library Sync** | Library sync completes | Instances synced, items synced, error count |
+| **Update Available** | Update checker detects new version (once per version) | Current vs latest version, release URL |
+| **Grab Confirmed** | Feedback check completes | Items checked, grabs confirmed count |
 
 ## Notification Design
 

@@ -1,5 +1,23 @@
 # Release History
 
+## [v1.2.1](https://github.com/menottim/splintarr/releases/tag/v1.2.1) — Notifications & Polish (2026-03-04)
+
+### Discord Notification Enhancements (PR #120)
+- Fix library_sync toggle (bug — existed but had no handler)
+- Add update_available and grab_confirmed notification types
+- Search summaries now sent even with zero results
+- 6 total notification event types, 2 new Settings toggles
+
+### Bug Fix: "Unknown" Series in Analytics (PR #121)
+- Add `includeSeries=true` to Sonarr API calls
+- Regex-based series name extraction (fixes titles with capital-S words)
+
+### Auto Library Sync on Instance Add (PR #122)
+- Instance add triggers sync immediately in background
+- Setup wizard defers sync until first dashboard visit
+
+---
+
 ## [v1.2.0](https://github.com/menottim/splintarr/releases/tag/v1.2.0) — Smart Searching (2026-03-04)
 
 **Theme:** Search smarter, not harder. Target specific content with custom filters.
