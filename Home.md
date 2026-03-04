@@ -1,6 +1,6 @@
 # Splintarr Wiki
 
-**Current Version:** [v1.1.0](https://github.com/menottim/splintarr/releases/tag/v1.1.0)
+**Current Version:** [v1.1.1](https://github.com/menottim/splintarr/releases/tag/v1.1.1)
 
 Splintarr is an intelligent search scheduler for Sonarr. It fills the gap between RSS-based new release monitoring (what Sonarr does well) and backlog management (what it doesn't do at all). Radarr support is planned for a future release.
 
@@ -28,6 +28,7 @@ Splintarr provides:
 - **Dry run / preview** — see what would be searched before running, with scores and reasons
 - **Search analytics** — last 7 days trends with top searched series
 - **Bulk queue operations** — multi-select with bulk pause, resume, run, and delete
+- **Automatic update checker** — checks GitHub daily, dismissible dashboard banner
 - **Demo mode** — synthetic data on new installs so the dashboard looks alive before setup
 - **Health monitoring** — auto-pause queues when instances go down, auto-resume on recovery
 - **Discord notifications** — alerts on content grabs, queue failures, instance health changes

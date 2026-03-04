@@ -1,5 +1,16 @@
 # Release History
 
+## [v1.1.1](https://github.com/menottim/splintarr/releases/tag/v1.1.1) — Update Checker (2026-03-04)
+
+### Automatic Update Checker (PRs #117, #118)
+- Background job checks GitHub Releases API every 24 hours for new versions
+- Dismissible gold banner on dashboard when newer version available
+- Per-version dismissal, Settings page toggle, "Check Now" button
+- 4 new API endpoints, 38 tests
+- Fix: correctly shows failure message when GitHub unreachable
+
+---
+
 ## [v1.1.0](https://github.com/menottim/splintarr/releases/tag/v1.1.0) — Visibility (2026-03-03)
 
 **Theme:** See what's happening, what will happen, and what has happened. Six features, code quality, and security hardening.
