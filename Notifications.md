@@ -24,6 +24,7 @@ Each event type can be independently enabled or disabled:
 | **Library Sync** | Library sync completes | Instances synced, items synced, error count |
 | **Update Available** | Update checker detects new version (once per version) | Current vs latest version, release URL |
 | **Grab Confirmed** | Feedback check completes | Items checked, grabs confirmed count |
+| **Budget Alert** | Indexer usage exceeds 80% threshold (per-period dedup) | Indexer name, usage %, alert threshold |
 
 ## Notification Design
 

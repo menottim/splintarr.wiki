@@ -34,6 +34,7 @@ All API endpoints require authentication via httpOnly JWT cookie (`access_token`
 | PUT | `/api/instances/{id}` | Update instance |
 | DELETE | `/api/instances/{id}` | Delete instance (cascades queues/history) |
 | POST | `/api/instances/{id}/test` | Test instance connection |
+| GET | `/api/instances/{id}/quality-profiles` | Quality profiles from library (v1.2.0) |
 
 ### Search Queues (`/api/search-queues`)
 
@@ -65,6 +66,7 @@ All API endpoints require authentication via httpOnly JWT cookie (`access_token`
 | POST | `/api/library/sync` | Trigger library sync (background) |
 | GET | `/api/library/stats` | Library statistics |
 | GET | `/api/library/items` | Paginated, filterable item list |
+| GET | `/api/library/completion` | Completion progress lists (v1.3.0) |
 
 ### Exclusions (`/api/exclusions`)
 
@@ -88,6 +90,16 @@ All API endpoints require authentication via httpOnly JWT cookie (`access_token`
 |--------|------|-------------|
 | GET | `/api/config/export` | Download config as JSON (secrets redacted) |
 | POST | `/api/config/integrity-check` | Run database integrity check |
+| POST | `/api/config/import/preview` | Preview config import with conflict detection (v1.3.0) |
+| POST | `/api/config/import/apply` | Apply config import atomically (v1.3.0) |
+
+### Updates (`/api/updates`)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/updates/status` | Update checker status (v1.1.1) |
+| POST | `/api/updates/check` | Trigger update check (v1.1.1) |
+| POST | `/api/updates/dismiss` | Dismiss update banner for current version (v1.1.1) |
 
 ### Health
 

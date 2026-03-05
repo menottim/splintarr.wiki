@@ -93,8 +93,15 @@ Services (emit) → EventBus (pub/sub) → WebSocketManager (broadcast) → Brow
 
 | Job | Trigger | Interval | Purpose |
 |-----|---------|----------|---------|
-| Search queue | Interval/date | Per-queue (1-168h) | Execute search strategies |
+| Search queue | Interval/CronTrigger | Per-queue (interval/daily/weekly) | Execute search strategies |
 | Library sync | Interval | 6 hours (configurable) | Sync *arr library data |
 | Health check | Interval | 5 minutes (configurable) | Monitor instance connectivity |
 | Feedback check | One-shot | 15 min after search | Poll command statuses for grabs |
+| Update checker | Interval | 24 hours | Check GitHub Releases for newer version |
 | Demo simulation | asyncio task | ~2 min cycle | Emit synthetic WS events (auto-stops when user has instance + queue) |
+
+## Config Import/Export
+
+*Added in v1.3.0*
+
+Config export (`GET /api/config/export`) downloads a JSON snapshot of instances (API keys redacted), queues, exclusions, and notification settings. Config import validates the JSON, shows a preview with conflict detection (`POST /api/config/import/preview`), requires re-entry of API keys and webhook URLs, and applies atomically with rollback on failure (`POST /api/config/import/apply`). SSRF protection validates all imported instance URLs.

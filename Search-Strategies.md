@@ -74,6 +74,37 @@ Presets pre-fill the form — you can override any field before creating.
 | `cooldown_mode` | adaptive | `adaptive` (tiered by age) or `flat` (fixed hours) |
 | `cooldown_hours` | — | Fixed cooldown when mode is `flat` (1-336 hours) |
 | `interval_hours` | varies | How often the queue runs (1-168 hours) |
+| `schedule_mode` | interval | `interval` (every N hours), `daily` (specific time), or `weekly` (specific days + time) |
+| `schedule_time` | — | Time of day (HH:MM) for daily/weekly modes |
+| `schedule_days` | — | Days of the week for weekly mode (e.g., Mon, Wed, Fri) |
+| `jitter_minutes` | 0 | Random delay (0-15 min) added to scheduled runs to prevent thundering herd |
+| `budget_aware` | false | When enabled, auto-sizes batch based on remaining indexer budget |
+
+## Schedule Modes
+
+*Added in v1.3.0*
+
+Queue scheduling supports three modes, selectable in the Create/Edit Queue modal:
+
+### Every N Hours (Interval)
+
+The default mode. The queue runs on a fixed interval (1-168 hours). This is the same behavior as all previous versions.
+
+### Daily at Specific Time
+
+The queue runs once per day at a specific time (HH:MM, 24-hour format). Useful for off-peak searches -- schedule heavy queues for overnight when indexer load is low.
+
+### Weekly on Specific Days
+
+The queue runs on selected days of the week at a specific time. Choose one or more days (e.g., Monday, Wednesday, Friday). Good for cutoff unmet queues that only need to run a few times per week.
+
+### Jitter
+
+All three modes support a jitter setting (0-15 minutes). When jitter is enabled, a random delay up to the configured minutes is added before each run. This prevents multiple queues from hitting indexers at exactly the same time (thundering herd).
+
+### Budget-Aware Toggle
+
+When `budget_aware` is enabled, the queue automatically adjusts its `max_items_per_run` based on remaining indexer budget. If indexer usage is high, the batch size is reduced. This integrates with the Indexer Budget Visibility feature (v1.3.0) to avoid exceeding indexer rate limits.
 
 ## Clone Queue
 
