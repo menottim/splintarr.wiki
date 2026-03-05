@@ -1,5 +1,36 @@
 # Release History
 
+## [v1.3.0](https://github.com/menottim/splintarr/releases/tag/v1.3.0) — Polish & Reach (2026-03-04)
+
+**Theme:** Broaden appeal. Smarter budgets, better scheduling, richer library views, config backup/restore.
+
+### Indexer Budget Visibility (PR #123)
+- Visual progress bars on dashboard indexer widget (green/gold/red by usage %)
+- Budget alert Discord notifications at 80%+ usage with dedup
+- Smart batch auto-sizing via `budget_aware` queue toggle
+
+### Series Completion Cards (PR #124)
+- Dashboard "Completion Progress" card with 3 tabs
+- Library page collapsible section with scrollable cards
+- Demo data for new installs
+
+### Queue Scheduling Improvements (PR #125)
+- Daily mode (HH:MM every day) and Weekly mode (select days + time)
+- Jitter (0-15 min) to prevent thundering herd
+- Schedule mode selector in queue modal, updated presets
+
+### Config Import (PR #126)
+- Upload JSON to restore instances, queues, exclusions, notifications
+- Preview modal with conflict detection and API key re-entry
+- Atomic import with rollback, SSRF protection on URLs
+
+### Code Quality & Security
+- 12→6 DB queries on dashboard, N+1 elimination
+- SSRF check on imported URLs, field allowlists
+- 39 new tests
+
+---
+
 ## [v1.2.1](https://github.com/menottim/splintarr/releases/tag/v1.2.1) — Notifications & Polish (2026-03-04)
 
 ### Discord Notification Enhancements (PR #120)
