@@ -1,5 +1,28 @@
 # Release History
 
+## [v1.3.1](https://github.com/menottim/splintarr/releases/tag/v1.3.1) — Security Hardening & Bug Fixes (2026-03-05)
+
+**Theme:** Resolve security assessment findings, fix scheduling bugs, launch project website.
+
+### Security (4 Advisories Resolved)
+- GHSA-x58h: Container drops to non-root user via gosu
+- GHSA-9wq6: SSRF blocklist split (cloud metadata always blocked)
+- GHSA-j98q: Validation errors no longer leak input values
+- GHSA-g27f: WebSocket Origin header validation
+- Plus: read_only filesystem, cap_drop ALL, WS connection limit, config import size limit, registration race check, webhook SSRF validation, CodeQL 0 open alerts
+
+### Bug Fixes
+- "Every Noneh" display for daily/weekly queues (3 templates fixed)
+- Queue API response missing schedule_mode/time/days fields (edit modal showed wrong mode)
+- Docker read_only compatibility (symlink at build time)
+
+### Documentation
+- GitHub Pages landing page at menottim.github.io/splintarr
+- Huntarr security lessons comparison document
+- Universal security assessment prompt template
+
+---
+
 ## [v1.3.0](https://github.com/menottim/splintarr/releases/tag/v1.3.0) — Polish & Reach (2026-03-04)
 
 **Theme:** Broaden appeal. Smarter budgets, better scheduling, richer library views, config backup/restore.
