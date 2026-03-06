@@ -1,5 +1,16 @@
 # Release History
 
+## [v1.3.2](https://github.com/menottim/splintarr/releases/tag/v1.3.2) — Windows Docker Fix (2026-03-06)
+
+**Theme:** Fix Windows Docker crash-restart loop caused by log directory permissions.
+
+### Bug Fixes
+- Windows Docker crash: `PermissionError` on `/app/logs/all.log` — entrypoint now chowns writable dirs before privilege drop
+- Dockerfile creates `/app/logs` with correct ownership at build time
+- Healthcheck switched from httpx to stdlib urllib.request (faster, lighter)
+
+---
+
 ## [v1.3.1](https://github.com/menottim/splintarr/releases/tag/v1.3.1) — Security Hardening & Bug Fixes (2026-03-05)
 
 **Theme:** Resolve security assessment findings, fix scheduling bugs, launch project website.
